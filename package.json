@@ -1,0 +1,149 @@
+{
+  "name": "llm-autocompletion",
+  "displayName": "LLM Autocompletion",
+  "description": "Inline code autocompletion for VS Code using OpenAI and Anthropic chat APIs.",
+  "version": "1.0.0",
+  "publisher": "local",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://example.com/local/llm-autocompletion.git"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "llmAutocompletion.setOpenAIApiKey",
+        "title": "LLM Autocompletion: Set OpenAI API Key"
+      },
+      {
+        "command": "llmAutocompletion.selectOpenAIModel",
+        "title": "LLM Autocompletion: Select OpenAI Model"
+      },
+      {
+        "command": "llmAutocompletion.setAnthropicApiKey",
+        "title": "LLM Autocompletion: Set Anthropic API Key"
+      },
+      {
+        "command": "llmAutocompletion.selectAnthropicModel",
+        "title": "LLM Autocompletion: Select Anthropic Model"
+      },
+      {
+        "command": "llmAutocompletion.clearStoredApiKeys",
+        "title": "LLM Autocompletion: Clear Stored API Keys"
+      },
+      {
+        "command": "llmAutocompletion.openControlCenter",
+        "title": "LLM Autocompletion: Open Control Center"
+      },
+      {
+        "command": "llmAutocompletion.openSettingsGui",
+        "title": "LLM Autocompletion: Open Settings GUI"
+      }
+    ],
+    "configuration": {
+      "title": "LLM Autocompletion",
+      "properties": {
+        "llmAutocompletion.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable inline autocompletion."
+        },
+        "llmAutocompletion.provider": {
+          "type": "string",
+          "enum": ["openai", "anthropic"],
+          "default": "openai",
+          "description": "LLM provider used for inline completions."
+        },
+        "llmAutocompletion.openaiBaseUrl": {
+          "type": "string",
+          "default": "https://api.openai.com",
+          "description": "Base URL for OpenAI-compatible chat completion APIs."
+        },
+        "llmAutocompletion.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Fallback OpenAI API key stored in settings. Prefer the command `LLM Autocompletion: Set OpenAI API Key` to store it securely."
+        },
+        "llmAutocompletion.openaiModel": {
+          "type": "string",
+          "default": "gpt-5.3-codex-spark",
+          "description": "OpenAI chat model name."
+        },
+        "llmAutocompletion.anthropicApiKey": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Fallback Anthropic API key stored in settings. Prefer the command `LLM Autocompletion: Set Anthropic API Key` to store it securely."
+        },
+        "llmAutocompletion.anthropicModel": {
+          "type": "string",
+          "default": "claude-haiku-4-5-20251001",
+          "description": "Anthropic model name."
+        },
+        "llmAutocompletion.maxTokens": {
+          "type": "number",
+          "default": 128,
+          "minimum": 1,
+          "maximum": 2048,
+          "description": "Maximum number of tokens returned by the provider."
+        },
+        "llmAutocompletion.requestTimeoutMs": {
+          "type": "number",
+          "default": 60000,
+          "minimum": 1000,
+          "maximum": 120000,
+          "description": "Timeout for provider requests in milliseconds."
+        },
+        "llmAutocompletion.debounceMs": {
+          "type": "number",
+          "default": 50,
+          "minimum": 0,
+          "maximum": 5000,
+          "description": "Debounce delay before requesting a completion."
+        },
+        "llmAutocompletion.prefixContextChars": {
+          "type": "number",
+          "default": 4000,
+          "minimum": 200,
+          "maximum": 20000,
+          "description": "Maximum number of prefix characters sent to the model."
+        },
+        "llmAutocompletion.suffixContextChars": {
+          "type": "number",
+          "default": 1000,
+          "minimum": 0,
+          "maximum": 10000,
+          "description": "Maximum number of suffix characters sent to the model."
+        },
+        "llmAutocompletion.minPrefixChars": {
+          "type": "number",
+          "default": 3,
+          "minimum": 0,
+          "maximum": 50,
+          "description": "Minimum number of non-whitespace prefix characters required before requesting a completion."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "@types/vscode": "^1.100.0",
+    "@vscode/vsce": "^3.6.2",
+    "typescript": "^5.8.3",
+    "vsce": "^2.15.0"
+  }
+}
